@@ -1,0 +1,44 @@
+# SnapNarrate — Python Dependencies
+# Install: pip install -r requirements.txt
+#
+# IMPORTANT (Windows): Tesseract-OCR must be installed separately.
+# Download from: https://github.com/UB-Mannheim/tesseract/wiki
+# Set TESSERACT_CMD in your .env to point to tesseract.exe
+
+# ─── Core I/O ─────────────────────────────────────────────────────────────────
+pynput>=1.7.7                  # global hotkey listener
+mss>=9.0.1                     # cross-platform screen capture
+Pillow>=10.3.0                 # image processing (PIL)
+pygetwindow>=0.0.9             # get foreground window bounding box
+
+# ─── OCR ──────────────────────────────────────────────────────────────────────
+pytesseract>=0.3.10            # Python wrapper for Tesseract
+
+# ─── GUI / Overlay ────────────────────────────────────────────────────────────
+PySide6>=6.7.0                 # Qt6 bindings (overlay window + tray icon)
+
+# ─── TTS ──────────────────────────────────────────────────────────────────────
+edge-tts>=6.1.9                # Microsoft Edge TTS with word boundary events
+
+# ─── Audio Playback ───────────────────────────────────────────────────────────
+sounddevice>=0.4.6             # low-latency audio output
+soundfile>=0.12.1              # audio file decoding (used with sounddevice)
+
+# ─── Computer Vision / Face Privacy ───────────────────────────────────────────
+mediapipe>=0.10.14             # face detection
+opencv-python>=4.9.0           # image manipulation (blur, contours)
+
+# ─── Vision AI ────────────────────────────────────────────────────────────────
+google-generativeai>=0.7.0     # Gemini Flash vision API
+anthropic>=0.28.0              # Claude vision API (optional alternative)
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1           # load .env config
+numpy>=1.26.0                  # array ops (used by mediapipe + cv2)
+
+# ─── Packaging (dev only) ─────────────────────────────────────────────────────
+pyinstaller>=6.6.0             # build .exe
+
+# ─── Testing (dev only) ───────────────────────────────────────────────────────
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
