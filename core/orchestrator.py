@@ -13,7 +13,7 @@ import os
 import threading
 from typing import Optional
 
-from PySide6.QtCore import QObject, Signal, QMetaObject, Qt
+from PySide6.QtCore import QObject, Signal, Qt
 
 from core.hotkey_listener import HotkeyListener
 from core.capture import capture_active_window
@@ -129,12 +129,6 @@ class Orchestrator:
                 mode = classify(words)
 
             log.info("Pipeline mode: %s", mode)
-            if self._tray:
-                QMetaObject.invokeMethod(
-                    self._tray, "set_status",
-                    Qt.QueuedConnection,
-                    # pass string arg
-                )
 
             if mode == "text":
                 self._run_text_pipeline(words, plain_text, screen_offset, image)

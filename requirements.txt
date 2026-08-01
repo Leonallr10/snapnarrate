@@ -1,6 +1,12 @@
 # SnapNarrate — Python Dependencies
 # Install: pip install -r requirements.txt
 #
+# TTS engine: edge-tts is used for ALL speech output (text mode AND image description).
+# No ElevenLabs or other paid TTS is required.
+#
+# Vision AI: Google Gemini Flash is used for image/diagram descriptions.
+# Set GEMINI_API_KEY in your .env file.
+#
 # IMPORTANT (Windows): Tesseract-OCR must be installed separately.
 # Download from: https://github.com/UB-Mannheim/tesseract/wiki
 # Set TESSERACT_CMD in your .env to point to tesseract.exe
@@ -29,8 +35,8 @@ mediapipe>=0.10.14             # face detection
 opencv-python>=4.9.0           # image manipulation (blur, contours)
 
 # ─── Vision AI ────────────────────────────────────────────────────────────────
-google-generativeai>=0.7.0     # Gemini Flash vision API
-anthropic>=0.28.0              # Claude vision API (optional alternative)
+google-generativeai>=0.7.0     # Gemini Flash vision API (primary, required)
+# anthropic>=0.28.0            # Claude vision API — optional, only needed if VISION_PROVIDER=claude
 
 # ─── Utilities ────────────────────────────────────────────────────────────────
 python-dotenv>=1.0.1           # load .env config

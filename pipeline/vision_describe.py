@@ -1,15 +1,19 @@
 """
 pipeline/vision_describe.py
-Send a (pre-blurred) PIL Image to a vision AI API and get a text description.
+Send a (pre-blurred) PIL Image to a vision AI API and return a text description.
+
+The description text is then routed through edge-tts (in the orchestrator) —
+NO ElevenLabs or paid TTS is used here. edge-tts handles ALL speech output,
+for both text-mode OCR narration and image/diagram descriptions.
 
 Privacy constraints enforced via system prompt:
-  - No identity inference
-  - No name attribution
-  - Describe content/actions/context only
+  - No identity inference, no name attribution
+  - Describe content, actions, and context only
+  - Faces are blurred BEFORE this function is called (caller responsibility)
 
-Supports two providers (set VISION_PROVIDER env var):
-  - "gemini"  → Google Gemini Flash (default)
-  - "claude"  → Anthropic Claude claude-3-5-sonnet
+Providers (set VISION_PROVIDER in .env):
+  - "gemini"  → Google Gemini 1.5 Flash (DEFAULT — requires GEMINI_API_KEY)
+  - "claude"  → Anthropic Claude claude-3-5-sonnet (optional, requires pip install anthropic)
 """
 
 import base64
