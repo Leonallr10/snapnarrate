@@ -38,9 +38,12 @@ opencv-python>=4.9.0           # image manipulation (blur, contours)
 google-generativeai>=0.7.0     # Gemini Flash vision API (primary, required)
 # anthropic>=0.28.0            # Claude vision API — optional, only needed if VISION_PROVIDER=claude
 
-# ─── Utilities ────────────────────────────────────────────────────────────────
+# ─── Utilities & CLI ──────────────────────────────────────────────────────────
 python-dotenv>=1.0.1           # load .env config
 numpy>=1.26.0                  # array ops (used by mediapipe + cv2)
+keyring>=25.0.0                # Windows Credential Manager secure key storage
+rich>=13.7.0                   # beautiful CLI formatting and prompts
+click>=8.1.0                   # command-line interface framework
 
 # ─── Packaging (dev only) ─────────────────────────────────────────────────────
 pyinstaller>=6.6.0             # build .exe

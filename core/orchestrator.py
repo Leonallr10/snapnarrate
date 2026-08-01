@@ -43,17 +43,17 @@ class Orchestrator:
     Call start() after QApplication is created.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, mode: str = "Auto", voice: Optional[str] = None) -> None:
         self._signals = _Signals()
         self._signals.trigger_capture.connect(self._run_pipeline)
 
-        self._engine = SpeechEngine()
+        self._engine = SpeechEngine(voice=voice) if voice else SpeechEngine()
         self._overlay = OverlayWindow()
         self._sync: Optional[HighlightSync] = None
         self._tray: Optional[TrayIcon] = None
         self._listener: Optional[HotkeyListener] = None
         self._busy = False
-        self._mode_override = "Auto"  # "Auto" | "Text" | "Image"
+        self._mode_override = mode.capitalize()  # "Auto" | "Text" | "Image"
 
     # ── Lifecycle ─────────────────────────────────────────────────────────────
 
