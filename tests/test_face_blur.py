@@ -63,7 +63,7 @@ def test_blur_applied_when_face_detected():
     """Blurred output must differ from original when detect_faces finds a face."""
     from pipeline import face_blur
 
-    original = _make_blank_image()
+    original = _make_face_image()
     fake_bbox = (50, 50, 100, 100)
 
     # Mock detect_faces to pretend a face was found
@@ -89,7 +89,7 @@ def test_vision_describe_receives_blurred_not_original():
     from pipeline import face_blur
     import pipeline.vision_describe as vd
 
-    original = _make_blank_image(300, 300)
+    original = _make_face_image(300, 300)
     fake_bbox = (80, 80, 140, 140)
 
     # Produce a known blurred image
