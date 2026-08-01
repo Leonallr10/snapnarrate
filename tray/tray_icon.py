@@ -54,11 +54,13 @@ class TrayIcon(QSystemTrayIcon):
         self,
         on_quit: Optional[Callable[[], None]] = None,
         on_mode_change: Optional[Callable[[str], None]] = None,
+        on_stop: Optional[Callable[[], None]] = None,
         parent=None,
     ) -> None:
         super().__init__(parent)
         self._on_quit = on_quit
         self._on_mode_change = on_mode_change
+        self._on_stop = on_stop
         self._current_mode = "Auto"
         self._is_paused = False
 
@@ -68,7 +70,7 @@ class TrayIcon(QSystemTrayIcon):
         else:
             self.setIcon(_make_fallback_icon())
 
-        self.setToolTip("SnapNarrate — Ctrl+Shift+Q to capture")
+        self.setToolTip("SnapNarrate — Ctrl+Shift+Q to capture/stop")
 
         # Menu
         self._menu = QMenu()
@@ -83,7 +85,7 @@ class TrayIcon(QSystemTrayIcon):
         if mode not in self.MODES:
             return
         self._current_mode = mode
-        self.setToolTip(f"SnapNarrate [{mode} mode] — Ctrl+Shift+Q to capture")
+        self.setToolTip(f"SnapNarrate [{mode} mode] — Ctrl+Shift+Q to capture/stop")
         self._rebuild_mode_actions()
 
     def set_status(self, status: str) -> None:
@@ -94,6 +96,12 @@ class TrayIcon(QSystemTrayIcon):
 
     def _build_menu(self) -> None:
         self._menu.clear()
+
+        # Stop action
+        stop_action = self._menu.addAction("⏹ Stop Narration")
+        stop_action.triggered.connect(self._stop)
+
+        self._menu.addSeparator()
 
         # Mode submenu
         mode_menu = self._menu.addMenu("Mode")
@@ -115,6 +123,11 @@ class TrayIcon(QSystemTrayIcon):
 
         quit_action = self._menu.addAction("Quit SnapNarrate")
         quit_action.triggered.connect(self._quit)
+
+    def _stop(self) -> None:
+        log.info("Stop requested from tray")
+        if self._on_stop:
+            self._on_stop()
 
     def _rebuild_mode_actions(self) -> None:
         for mode, action in self._mode_actions.items():

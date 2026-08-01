@@ -64,6 +64,7 @@ class Orchestrator:
         self._tray = TrayIcon(
             on_quit=self._quit,
             on_mode_change=self._on_mode_change,
+            on_stop=self.stop_narration,
         )
         self._tray.show()
 
@@ -72,13 +73,21 @@ class Orchestrator:
 
         log.info("Orchestrator started.")
 
+    def stop_narration(self) -> None:
+        """Stop any active narration and clear screen highlights."""
+        if self._sync:
+            self._sync.stop()
+        self._engine.stop()
+        self._overlay.clear_highlight(fade=False)
+        if self._tray:
+            self._tray.set_status("Stopped")
+        print("\n[STOPPED] Narration stopped by user.\n")
+
     def stop(self) -> None:
         """Shut everything down cleanly."""
         if self._listener:
             self._listener.stop()
-        if self._sync:
-            self._sync.stop()
-        self._engine.stop()
+        self.stop_narration()
         self._overlay.hide()
         if self._tray:
             self._tray.hide()
@@ -88,6 +97,11 @@ class Orchestrator:
 
     def _on_hotkey(self) -> None:
         """Received from HotkeyListener thread — bounce to Qt main thread."""
+        if self._engine.is_speaking:
+            log.info("Hotkey pressed while speaking — stopping narration")
+            self.stop_narration()
+            return
+
         if self._busy:
             log.info("Pipeline already running — ignoring hotkey")
             return
@@ -161,10 +175,8 @@ class Orchestrator:
                 )
 
         print(f"\n{'─'*60}")
-        print(f"[TEXT MODE] Captured {len(words)} words")
-        print(plain_text[:500])
-        if len(plain_text) > 500:
-            print("… (truncated)")
+        print(f"[TEXT MODE] Captured {len(words)} words:")
+        print(plain_text)
         print(f"{'─'*60}\n")
 
         # Adjust word bboxes to screen space

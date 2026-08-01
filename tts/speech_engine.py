@@ -91,6 +91,11 @@ class SpeechEngine:
         self._playback_thread = None
 
     @property
+    def is_speaking(self) -> bool:
+        """True if audio is actively playing."""
+        return self._playback_thread is not None and self._playback_thread.is_alive()
+
+    @property
     def elapsed_ms(self) -> int:
         """Milliseconds since playback started (0 if not playing)."""
         if self._playback_start == 0.0:
